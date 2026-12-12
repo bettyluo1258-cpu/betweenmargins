@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: betweenmargins-static
+    name: betweenmarginsorg
     runtime: static
     branch: main
     buildCommand: echo "Publishing static site"
