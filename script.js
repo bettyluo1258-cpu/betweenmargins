@@ -73,7 +73,7 @@ const stories = {
       '“It was my grandmother’s before it was mine. Now, I’d like you to keep it.”',
       'I ran my fingers along the worn-out cover. It suddenly felt much heavier than just a simple book of recipes.',
       'That evening, before leaving, I opened it once more. Near the back, I found an empty page. I picked up a pencil and carefully wrote the name of the recipe we had made. Beneath it, I added one small note:',
-      'Made with Grandma one sunny afternoon. A little too much of one ingredient was added, but just enough laughter and joy.',
+      { text: 'Made with Grandma one sunny afternoon. A little too much of one ingredient was added, but just enough laughter and joy.', italic: true },
       'I closed the book and tucked it safely in my bag.',
       'For the first time, I understood why Grandma had kept those pages for so many years. They weren’t simply instructions for making food. They were pieces of people’s lives, preserved in handwriting, memories, ingredients, and notes in the margins.',
       'And now, one of those pages tells a story of my own.',
@@ -108,7 +108,12 @@ document.querySelectorAll('[data-story]').forEach((button) => {
       pages.className = 'book-pages';
       story.book.forEach((paragraph) => {
         const text = document.createElement('p');
-        text.textContent = paragraph;
+        if (typeof paragraph === 'string') {
+          text.textContent = paragraph;
+        } else {
+          text.textContent = paragraph.text;
+          if (paragraph.italic) text.style.fontStyle = 'italic';
+        }
         pages.append(text);
       });
       dialogStory.append(pages);
